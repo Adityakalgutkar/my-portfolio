@@ -288,7 +288,7 @@ export default function ChessPortfolio() {
       {divider}
 
       {/* Projects */}
-      <MoveSection move={MOVES[1]} id="work">
+      {/* <MoveSection move={MOVES[1]} id="work">
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -368,12 +368,12 @@ export default function ChessPortfolio() {
             </motion.div>
           ))}
         </div>
-      </MoveSection>
+      </MoveSection> */}
 
       {divider}
 
       {/* Services */}
-      <MoveSection move={MOVES[2]}>
+      <MoveSection move={MOVES[1]}>
         <div className="chess-services-layout grid grid-cols-1 items-start gap-16 lg:grid-cols-[1fr_2fr] lg:gap-20">
           <div>
             <motion.h2
@@ -383,7 +383,7 @@ export default function ChessPortfolio() {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="font-display mb-5 text-[clamp(36px,4vw,58px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#F5F5F0]"
             >
-              {MOVES[2].name}
+              {MOVES[1].name}
             </motion.h2>
             <motion.p
               initial={{ opacity: 0 }}
@@ -392,7 +392,7 @@ export default function ChessPortfolio() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="text-[15px] leading-[1.8] text-[#555]"
             >
-              {MOVES[2].story} Every service delivered with precision.
+              {MOVES[1].story} Every service delivered with precision.
             </motion.p>
           </div>
 
@@ -427,7 +427,7 @@ export default function ChessPortfolio() {
       {divider}
 
       {/* Trust / Stats */}
-      <MoveSection move={MOVES[3]}>
+      <MoveSection move={MOVES[2]}>
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -435,7 +435,7 @@ export default function ChessPortfolio() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="font-display mb-14 max-w-[600px] text-[clamp(36px,4vw,58px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#F5F5F0]"
         >
-          {MOVES[3].name}
+          {MOVES[2].name}
           <br />
           <span className="text-[0.6em] text-[#333]">Position secured.</span>
         </motion.h2>
@@ -502,7 +502,7 @@ export default function ChessPortfolio() {
       {divider}
 
       {/* Featured */}
-      <MoveSection move={MOVES[4]}>
+      {/* <MoveSection move={MOVES[4]}>
         <div className="chess-two-col grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
           <div>
             <motion.h2
@@ -580,7 +580,7 @@ export default function ChessPortfolio() {
             </p>
           </motion.div>
         </div>
-      </MoveSection>
+      </MoveSection> */}
 
       {divider}
 
@@ -603,7 +603,7 @@ export default function ChessPortfolio() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-7 flex items-center justify-center gap-4 font-mono text-[11px] tracking-[0.2em] text-[var(--gold)]"
+            className="mb-7 flex items-center justify-center gap-4 font-mono text-[11px] tracking-[0.2em] text-[var(--gold)] whitespace-nowrap"
           >
             <div
               className="h-px w-12"
@@ -611,7 +611,7 @@ export default function ChessPortfolio() {
                 background: `linear-gradient(90deg, transparent, ${GOLD})`,
               }}
             />
-            {MOVES[5].label} · {MOVES[5].name.toUpperCase()}
+           {MOVES[3].label} . {MOVES[3].notation} · {MOVES[3].name.toUpperCase()}
             <div
               className="h-px w-12"
               style={{

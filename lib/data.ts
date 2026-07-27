@@ -51,37 +51,47 @@ export const SERVICES = [
 
 export const PROJECTS = [
   {
+    name: "Chess",
+    type: "Chess Animated Site",
+    image: "/images/projects/chess.png",
+    stack: ["NextJs"],
+    desc: "Chess Inspired website with subtle animation",
+    url: "/chess",
+    color: "#C8FF57",
+  },
+  {
     name: "Overstitch",
     type: "Shopify Fashion Store",
+    image: "/images/projects/overstitch.png",
     stack: ["Shopify", "Liquid", "JavaScript", "SCSS"],
     desc: "Responsive theme customization, UI enhancements, and performance optimization for a growing fashion brand.",
     url: "https://overstitch.store",
     color: "#C8FF57",
   },
-  {
-    name: "La Belle Hélène",
-    type: "Luxury Resort Website",
-    stack: ["WordPress", "PHP", "GSAP", "JavaScript"],
-    desc: "Premium frontend development with silky GSAP animations and fully responsive luxury UI for a boutique resort.",
-    url: "https://bellehelene.com",
-    color: "#FFD57E",
-  },
-  {
-    name: "Infoaccts",
-    type: "Corporate Finance Site",
-    stack: ["Node.js", "JavaScript", "SCSS"],
-    desc: "Responsive corporate site with interactive sections and reliable ongoing maintenance for an accounting firm.",
-    url: "https://infoaccts.com",
-    color: "#7EC8FF",
-  },
-  {
-    name: "Travco Education",
-    type: "Education Consultancy",
-    stack: ["Node.js", "GSAP", "SCSS"],
-    desc: "Animated landing pages, accessibility improvements, and performance optimization for an international consultancy.",
-    url: "https://travcoeducation.com",
-    color: "#FF7EC8",
-  },
+  // {
+  //   name: "La Belle Hélène",
+  //   type: "Luxury Resort Website",
+  //   stack: ["WordPress", "PHP", "GSAP", "JavaScript"],
+  //   desc: "Premium frontend development with silky GSAP animations and fully responsive luxury UI for a boutique resort.",
+  //   url: "https://bellehelene.com",
+  //   color: "#FFD57E",
+  // },
+  // {
+  //   name: "Infoaccts",
+  //   type: "Corporate Finance Site",
+  //   stack: ["Node.js", "JavaScript", "SCSS"],
+  //   desc: "Responsive corporate site with interactive sections and reliable ongoing maintenance for an accounting firm.",
+  //   url: "https://infoaccts.com",
+  //   color: "#7EC8FF",
+  // },
+  // {
+  //   name: "Travco Education",
+  //   type: "Education Consultancy",
+  //   stack: ["Node.js", "GSAP", "SCSS"],
+  //   desc: "Animated landing pages, accessibility improvements, and performance optimization for an international consultancy.",
+  //   url: "https://travcoeducation.com",
+  //   color: "#FF7EC8",
+  // },
 ];
 
 export const FAQS = [

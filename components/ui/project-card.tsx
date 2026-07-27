@@ -8,6 +8,12 @@ type Project = (typeof PROJECTS)[number];
 export default function ProjectCard({ project }: { project: Project }) {
   const [hovered, setHovered] = useState(false);
 
+  // If your project object supports an `image` property, you can supply it in your PROJECTS list in lib/data.ts.
+  // For now, fallback to null if there's no image for the project.
+  // Example: image: "/images/chess-preview.png"
+  const hasImage = !!(project as any).image;
+  const imageUrl = (project as any).image || "";
+
   return (
     <div
       onMouseEnter={() => setHovered(true)}
@@ -17,19 +23,33 @@ export default function ProjectCard({ project }: { project: Project }) {
       }`}
     >
       <div
-        className="flex h-[200px] items-center justify-center border-b border-secondary transition-colors duration-300"
+        className="relative flex h-[200px] items-center justify-center border-b border-secondary transition-colors duration-300 bg-cover bg-center"
         style={{
           background: `linear-gradient(135deg, ${project.color}18 0%, ${project.color}06 100%)`,
         }}
       >
+        {/* Image Section */}
+        {hasImage ? (
+          <img
+            src={imageUrl}
+            alt={`${project.name} preview`}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+              hovered ? "opacity-80" : "opacity-60"
+            }`}
+            style={{ zIndex: 0 }}
+          />
+        ) : null}
         <span
-          className="font-mono text-[32px] font-bold transition-opacity duration-300"
+          className="relative z-10 font-mono text-[32px] font-bold transition-opacity duration-300"
           style={{
             color: project.color,
             opacity: hovered ? 1 : 0.6,
+            textShadow: hasImage
+              ? "0px 1px 18px rgba(0,0,0,0.35)"
+              : undefined,
           }}
         >
-          {project.name.slice(0, 2).toUpperCase()}
+          {/* {project.name.slice(0, 2).toUpperCase()} */}
         </span>
       </div>
       <div className="p-6 pb-7">
