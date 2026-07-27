@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll } from "framer-motion";
 import { GOLD } from "@/lib/chess-data";
+import Logo from "../ui/logo";
 
 export default function ChessNav({ ready }: { ready: boolean }) {
   const { scrollY } = useScroll();
@@ -36,9 +37,12 @@ export default function ChessNav({ ready }: { ready: boolean }) {
         >
           ♔
         </span>
-        <span className="font-display text-[17px] font-semibold text-[#F5F5F0]">
+        <Link href={'/'}>
+        {/* <span className="font-display text-[17px] font-semibold text-[#F5F5F0]">
           Aditya Kalgutkar
-        </span>
+        </span> */}
+        <Logo></Logo>
+        </Link>
       </div>
       <div className="hide-mobile flex items-center gap-9">
         {["Work", "Skills", "Contact"].map((l) => (
