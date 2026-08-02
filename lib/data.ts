@@ -68,6 +68,25 @@ export const PROJECTS = [
     url: "https://overstitch.store",
     color: "#C8FF57",
   },
+  {
+    name: "NedsIndia",
+    type: "Main portfolio",
+    image: "/images/projects/nedsindia.png",
+    stack: ["React", "Python"],
+    desc: "Provides digital business solution",
+    url: "https://nedsindia.com",
+    color: "#C8FF57",
+  },
+  {
+    name: "NedsIndia News",
+    type: "News portal - Neds India",
+    image: "/images/projects/nedsindia-news.png",
+    stack: ["React", "Python"],
+    desc: "Digital news Portal",
+    url: "https://nedsindia.com",
+    color: "#C8FF57",
+  },
+
   // {
   //   name: "La Belle Hélène",
   //   type: "Luxury Resort Website",
