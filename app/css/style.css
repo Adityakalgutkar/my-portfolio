@@ -1,279 +1,185 @@
-@import 'tailwindcss';
-
-/* Additional styles */
-@import './additional-styles/utility-patterns.css' layer(components);
-@import './additional-styles/theme.css';
+@import "tailwindcss";
 
 @plugin "@tailwindcss/forms" {
-  strategy: base;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-}
-
-:root {
-  --background: #0C0C0C;
-  --foreground: #F0EFEA;
-  --card: #141414;
-  --card-foreground: #F0EFEA;
-  --primary: #C8FF57;
-  --primary-foreground: #0C0C0C;
-  --secondary: #1A1A1A;
-  --secondary-foreground: #F0EFEA;
-  --muted: #1E1E1E;
-  --muted-foreground: #737373;
-  --accent: #C8FF57;
-  --accent-foreground: #0C0C0C;
-  --border: #222222;
-  --ring: #C8FF57;
-  --radius: 6px;
-}
-
-@theme {
-  --font-sans: var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-mono: var(--font-jetbrains), 'JetBrains Mono', monospace;
-
-  --text-xs: 0.75rem;
-  --text-xs--line-height: 1.5;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.5715;
-  --text-base: 1rem;
-  --text-base--line-height: 1.5;
-  --text-base--letter-spacing: -0.017em;
-  --text-lg: 1.125rem;
-  --text-lg--line-height: 1.5;
-  --text-lg--letter-spacing: -0.017em;
-  --text-xl: 1.25rem;
-  --text-xl--line-height: 1.5;
-  --text-xl--letter-spacing: -0.017em;
-  --text-2xl: 1.5rem;
-  --text-2xl--line-height: 1.415;
-  --text-2xl--letter-spacing: -0.037em;
-  --text-3xl: 1.875rem;
-  --text-3xl--line-height: 1.3333;
-  --text-3xl--letter-spacing: -0.037em;
-  --text-4xl: 2.25rem;
-  --text-4xl--line-height: 1.2777;
-  --text-4xl--letter-spacing: -0.037em;
-  --text-5xl: 3rem;
-  --text-5xl--line-height: 1;
-  --text-5xl--letter-spacing: -0.037em;
-  --text-6xl: 4rem;
-  --text-6xl--line-height: 1;
-  --text-6xl--letter-spacing: -0.037em;
-  --text-7xl: 4.5rem;
-  --text-7xl--line-height: 1;
-  --text-7xl--letter-spacing: -0.037em;
-
-  --animate-code-1: code-1;
-  --animate-code-2: code-2;
-  --animate-code-3: code-3;
-  --animate-code-4: code-4;
-  --animate-code-5: code-5;
-  --animate-code-6: code-6;
-  --animate-breath: breath;
-  --animate-float: float;
-  --animate-line: line;
-  --animate-infinite-scroll: infinite-scroll;  
-
-  @keyframes code-1 {
-    0% {
-      opacity: 0;
-    }
-    2.5% {
-      opacity: 1;
-    }
-    97.5% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-  @keyframes code-2 {
-    16.2% {
-      opacity: 0;
-    }
-    18.75% {
-      opacity: 1;
-    }
-    97.5% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-  @keyframes code-3 {
-    32.5% {
-      opacity: 0;
-    }
-    35% {
-      opacity: 1;
-    }
-    97.5% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-  @keyframes code-4 {
-    48.75% {
-      opacity: 0;
-    }
-    51.25% {
-      opacity: 1;
-    }
-    97.5% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-  @keyframes code-5 {
-    65% {
-      opacity: 0;
-    }
-    72.5% {
-      opacity: 1;
-    }
-    97.5% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-  @keyframes code-6 {
-    81.25% {
-      opacity: 0;
-    }
-    83.75% {
-      opacity: 1;
-    }
-    97.5% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-  @keyframes breath {
-    0%,
-    100% {
-      transform: scale(0.95);
-    }
-    50% {
-      transform: scale(1.1);
-    }
-  }
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-5%);
-    }
-  }
-  @keyframes line {
-    0%,
-    100% {
-      left: 0;
-      opacity: 0;
-    }
-    50% {
-      left: 100%;
-      transform: translateX(-100%);
-    }
-    10%,
-    40%,
-    60%,
-    90% {
-      opacity: 0;
-    }
-    25%,
-    75% {
-      opacity: 1;
-    }
-  }
-  @keyframes infinite-scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-100%);
-    }
-  }
+  strategy: class;
 }
 
 /*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+  Portfolio tokens.
+  Cool paper + blue-black ink, with the cobalt from the AK logo as the one accent.
 */
+:root {
+  --paper: #eef0f2;
+  --paper-2: #e3e6ea;
+  --ink: #0f1520;
+  --ink-2: #1b2331;
+  --muted: #566070;
+  --line: #c6ccd4;
+  --cobalt: #1f4fff;
+  --cobalt-ink: #1638c4;
+  --signal: #14a05a;
+  --on-ink: #eef0f2;
+  --on-ink-muted: #98a2b3;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-ink: var(--cobalt-ink);
+  --color-signal: var(--signal);
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-muted: var(--on-ink-muted);
+  --font-sans: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --ease-out: var(--ease-out);
+}
+
 @layer base {
   *,
   ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    box-sizing: border-box;
-    border-color: var(--border, currentColor);
+  ::before {
+    border-color: var(--line);
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    background: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans);
+    font-feature-settings: "ss01", "tnum" 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--cobalt);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
+/* Width axis of Archivo is the site's typographic voice. */
+@utility wide {
+  font-stretch: 125%;
 }
-::-webkit-scrollbar-track {
-  background: #0C0C0C;
+@utility semi-wide {
+  font-stretch: 112%;
 }
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
+@utility condensed {
+  font-stretch: 80%;
 }
 
-/* Accordion animation */
-.accordion-content {
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 88rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility balance {
+  text-wrap: balance;
+}
+
+/* Underline that draws in from the left on hover / focus */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s var(--ease-out);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Hero headline: each line rises once on load */
+.rise-line {
+  display: block;
   overflow: hidden;
-  transition: max-height 0.35s ease, opacity 0.3s ease;
+  padding-bottom: 0.06em;
+}
+.rise-line > span {
+  display: block;
+  transform: translateY(105%);
+  animation: rise 1s var(--ease-out) forwards;
+}
+@keyframes rise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fade 0.9s var(--ease-out) forwards;
+}
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 55%, transparent);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+.live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--signal);
+  animation: pulse-dot 2.4s ease-out infinite;
+}
+.live-dot[data-off] {
+  background: var(--muted);
+  animation: none;
 }

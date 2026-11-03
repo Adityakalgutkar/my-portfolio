@@ -1,157 +1,82 @@
-export const GOLD = "#C9A84C";
-export const GOLD_LIGHT = "#E8C97A";
+import {
+  START_FEN,
+  fromFen,
+  moveFromSan,
+  applyMove,
+  inCheck,
+  kingSquare,
+  type Move,
+  type Position,
+} from "@/lib/chess/engine";
+import { initialIds, moveIds, type PieceIds } from "@/lib/chess/ids";
 
-export type Piece = string | null;
-export type Board = Piece[][];
+/** Scholar's Mate — the game the Chess site plays as you scroll. */
+export const LINE = ["e4", "e5", "Bc4", "Nc6", "Qh5", "Nf6", "Qxf7#"] as const;
 
-export const WHITE_PIECES = ["♖", "♘", "♗", "♕", "♔", "♗", "♘", "♖"];
-export const BLACK_PIECES = ["♜", "♞", "♝", "♛", "♚", "♝", "♞", "♜"];
+export type Ply = {
+  position: Position;
+  ids: PieceIds;
+  move: Move | null;
+  checkSquare: number | null;
+};
 
-export const INITIAL_BOARD: Board = [
-  BLACK_PIECES,
-  Array(8).fill("♟"),
-  Array(8).fill(null),
-  Array(8).fill(null),
-  Array(8).fill(null),
-  Array(8).fill(null),
-  Array(8).fill("♙"),
-  WHITE_PIECES,
-];
+function buildPlies(): Ply[] {
+  const start = fromFen(START_FEN);
+  const plies: Ply[] = [
+    { position: start, ids: initialIds(start), move: null, checkSquare: null },
+  ];
+  for (const san of LINE) {
+    const prev = plies[plies.length - 1];
+    const m = moveFromSan(prev.position, san);
+    if (!m) throw new Error(`Story line is illegal at ${san}`);
+    const position = applyMove(prev.position, m);
+    plies.push({
+      position,
+      ids: moveIds(prev.ids, m),
+      move: m,
+      checkSquare: inCheck(position) ? kingSquare(position, position.turn) : null,
+    });
+  }
+  return plies;
+}
 
-export const MOVES = [
-  {
-    notation: "e2 → e4",
-    piece: "♙",
-    label: "MOVE 01",
-    name: "Pawn Advances",
-    story: "The opening salvo. Control the center.",
-  },
-  {
-    notation: "d1 → f3",
-    piece: "♕",
-    label: "MOVE 02",
-    name: "Queen Attacks",
-    story: "The queen enters. Everything changes.",
-  },
-  {
-    notation: "f1 → c4",
-    piece: "♗",
-    label: "MOVE 03",
-    name: "Bishop Reveals",
-    story: "Diagonals open. Pressure mounts.",
-  },
-  // {
-  //   notation: "O-O",
-  //   piece: "♔",
-  //   label: "MOVE 04",
-  //   name: "Castling",
-  //   story: "Safety secured. Position fortified.",
-  // },
-  // {
-  //   notation: "d1 → h5",
-  //   piece: "♕",
-  //   label: "MOVE 05",
-  //   name: "Queen Attacks",
-  //   story: "The queen enters. Everything changes.",
-  // },
-  {
-    notation: "♕×f7#",
-    piece: "♕",
-    label: "MOVE 04",
-    name: "Checkmate",
-    story: "Scholar's Mate. The game is over.",
-  },
-] as const;
+export const PLIES = buildPlies();
 
-export const CHESS_PROJECTS = [
-  {
-    piece: "♙",
-    role: "Pawn",
-    type: "Creative Project",
-    title: "Overstitch",
-    category: "Shopify Fashion Store",
-    desc: "Responsive theme customization and performance optimization for a growing fashion brand.",
-    stack: ["Shopify", "Liquid", "SCSS", "JavaScript"],
-    url: "https://overstitch.store",
-    color: "#C9A84C",
-  },
-  {
-    piece: "♘",
-    role: "Knight",
-    type: "Creative Project",
-    title: "La Belle Hélène",
-    category: "Luxury Resort Website",
-    desc: "Premium frontend with silky GSAP animations for a boutique luxury resort.",
-    stack: ["WordPress", "PHP", "GSAP", "JavaScript"],
-    url: "https://bellehelene.com",
-    color: "#E8C97A",
-  },
-  {
-    piece: "♗",
-    role: "Bishop",
-    type: "Frontend Project",
-    title: "Infoaccts",
-    category: "Corporate Finance Site",
-    desc: "Responsive corporate site with interactive sections for an accounting firm.",
-    stack: ["Node.js", "JavaScript", "SCSS"],
-    url: "https://infoaccts.com",
-    color: "#A0B4C8",
-  },
-  {
-    piece: "♜",
-    role: "Rook",
-    type: "Enterprise Project",
-    title: "Travco Education",
-    category: "Education Consultancy",
-    desc: "Animated landing pages and accessibility improvements for an international consultancy.",
-    stack: ["Node.js", "GSAP", "SCSS", "HTML5"],
-    url: "https://travcoeducation.com",
-    color: "#C8A0B4",
-  },
-] as const;
-
-export type ChessProject = (typeof CHESS_PROJECTS)[number];
+/** Position the visitor is asked to finish: White to move and mate. */
+export const PUZZLE_PLY = 6;
 
 export const CHESS_SKILLS = [
-  { name: "React & Next.js", level: 95 },
-  { name: "WordPress & WooCommerce", level: 92 },
-  { name: "Shopify & Liquid", level: 90 },
-  { name: "TypeScript", level: 88 },
-  { name: "GSAP & Motion", level: 85 },
-  { name: "Performance & SEO", level: 93 },
+  { piece: "Commerce", items: "Shopify, Liquid, WooCommerce" },
+  { piece: "Content", items: "WordPress, PHP, custom themes" },
+  { piece: "Applications", items: "React, Next.js, Angular, TypeScript, Node.js" },
+  { piece: "Interface", items: "Tailwind CSS, SCSS, GSAP, Framer Motion" },
+  { piece: "Quality", items: "Core Web Vitals, technical SEO, accessibility" },
 ];
 
-export const KONAMI = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+export const CHESS_PRINCIPLES = [
+  {
+    title: "Every move answered",
+    body: "Messages get a reply, questions get a straight answer, and progress is shared without you having to chase it.",
+  },
+  {
+    title: "Calculated before played",
+    body: "Scope, timeline and milestones agreed before the first line of code, so there are no surprises at launch.",
+  },
+  {
+    title: "Positions that stay sound",
+    body: "Readable, maintainable code that another developer can pick up without starting over.",
+  },
+  {
+    title: "The endgame is covered",
+    body: "Support after launch for fixes and changes, with ongoing maintenance if you want it.",
+  },
+];
 
 export const CHESS_SERVICES = [
-  {
-    icon: "♙",
-    title: "WordPress & WooCommerce",
-    desc: "Custom themes, plugins, and stores built to perform.",
-  },
-  {
-    icon: "♜",
-    title: "Shopify Development",
-    desc: "Theme customization, store setup, and conversion optimization.",
-  },
-  {
-    icon: "♘",
-    title: "React & Next.js",
-    desc: "Custom applications with modern architecture and clean code.",
-  },
-  {
-    icon: "♗",
-    title: "Landing Pages",
-    desc: "Speed-first, conversion-focused pages that guide visitors to act.",
-  },
-  {
-    icon: "♕",
-    title: "Performance & SEO",
-    desc: "Core Web Vitals, accessibility, and technical SEO that moves metrics.",
-  },
-  {
-    icon: "♔",
-    title: "Maintenance & Support",
-    desc: "Ongoing care so your site stays fast, secure, and healthy.",
-  },
+  { title: "Custom websites", body: "Business sites and landing pages built from scratch around what visitors need to do." },
+  { title: "WordPress & WooCommerce", body: "Custom themes, stores and integrations your team can run day to day." },
+  { title: "Shopify", body: "Liquid theme work, store setup and app integration that keeps the brand intact." },
+  { title: "React & Next.js", body: "Front ends and web apps with clean TypeScript architecture." },
+  { title: "Redesigns", body: "Modernising a site without losing content, rankings or integrations." },
+  { title: "Performance & care", body: "Core Web Vitals, technical SEO, accessibility and maintenance." },
 ];

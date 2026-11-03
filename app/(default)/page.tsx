@@ -1,25 +1,44 @@
-export const metadata = {
-  title: "Aditya Kalgutkar — Web Developer",
-  description:
-    "Freelance web developer specializing in WordPress, Shopify, React, and Next.js.",
-};
+import Hero from "@/components/site/hero";
+import Work from "@/components/site/work";
+import Services from "@/components/site/services";
+import About from "@/components/site/about";
+import Faq from "@/components/site/faq";
+import Contact from "@/components/site/contact";
+import { SITE } from "@/lib/data";
 
-import Hero from "@/components/hero-home";
-import About from "@/components/about";
-import Services from "@/components/services";
-import FeaturedProjects from "@/components/featured-projects";
-import WhyWorkWithMe from "@/components/why-work-with-me";
-import Faq from "@/components/faq";
-import Contact from "@/components/contact";
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  jobTitle: "Freelance Web Developer",
+  address: { "@type": "PostalAddress", addressCountry: "IN" },
+  sameAs: [SITE.github, SITE.linkedin],
+  knowsAbout: [
+    "Shopify",
+    "WordPress",
+    "WooCommerce",
+    "React",
+    "Next.js",
+    "Angular",
+    "TypeScript",
+    "Web performance",
+    "Technical SEO",
+  ],
+};
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <Hero />
-      <About />
+      <Work />
       <Services />
-      <FeaturedProjects />
-      <WhyWorkWithMe />
+      <About />
       <Faq />
       <Contact />
     </>

@@ -1,19 +1,28 @@
-"use client";
-
-import { useEffect } from "react";
 import "../css/chess.css";
+import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
+
+const bodoni = Bodoni_Moda({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+  variable: "--font-bodoni",
+  display: "swap",
+});
+
+const hanken = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-hanken",
+  display: "swap",
+});
 
 export default function ChessLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  useEffect(() => {
-    document.body.classList.add("chess-page");
-    return () => {
-      document.body.classList.remove("chess-page");
-    };
-  }, []);
-
-  return <>{children}</>;
+  return (
+    <div className={`chess-site ${bodoni.variable} ${hanken.variable} min-h-screen`}>
+      {children}
+    </div>
+  );
 }

@@ -1,25 +1,46 @@
 import "./css/style.css";
 
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import { Toaster } from "react-hot-toast";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import Script from "next/script";
+import { SITE } from "@/lib/data";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: SITE.title,
+    template: "%s — Aditya Kalgutkar",
+  },
+  description: SITE.description,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: SITE.url,
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+  },
+  robots: { index: true, follow: true },
+};
 
-export const metadata = {
-  title: "Aditya Kalgutkar — Web Developer",
-  description:
-    "Freelance web developer specializing in WordPress, Shopify, React, and Next.js.",
+export const viewport: Viewport = {
+  themeColor: "#eef0f2",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -28,10 +49,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={`${plusJakarta.variable} ${jetbrainsMono.variable} bg-background font-sans text-foreground antialiased`}
-      >
+    <html lang="en" className={archivo.variable}>
+      <body>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-15803G0RQN"
           strategy="afterInteractive"
@@ -44,24 +63,7 @@ export default function RootLayout({
             gtag('config', 'G-15803G0RQN');
           `}
         </Script>
-        <div className="flex min-h-screen flex-col overflow-hidden supports-[overflow:clip]:overflow-clip">
-          {children}
-        </div>
-        <Toaster
-          position="top-right"
-          reverseOrder={false}
-          gutter={12}
-          toastOptions={{
-            duration: 4000,
-            style: {
-              background: "#141414",
-              color: "#F0EFEA",
-              borderRadius: "6px",
-              padding: "16px",
-              border: "1px solid #222",
-            },
-          }}
-        />
+        {children}
       </body>
     </html>
   );

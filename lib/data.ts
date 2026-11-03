@@ -1,207 +1,311 @@
-export const NAV_LINKS = [
-  "About",
-  "Services",
-  "Work",
-  "Experience",
-  "FAQ",
-  "Contact",
-] as const;
+/**
+ * Portfolio content. Everything visitors read lives here so it can be
+ * edited without touching layout code.
+ *
+ * Project facts come from the previous version of this site and the
+ * screenshots in /public/images/projects. Anything marked `TODO(aditya)`
+ * is worth confirming or expanding before launch.
+ */
 
-export const TECH_TAGS = [
-  "WordPress",
-  "Shopify",
-  "React",
-  "Next.js",
-  "Angular",
-  "TypeScript",
+export const SITE = {
+  name: "Aditya Kalgutkar",
+  url: "https://adityakalgutkar.com",
+  email: "projects@adityakalgutkar.com",
+  location: "India",
+  github: "https://github.com/Adityakalgutkar",
+  linkedin: "https://linkedin.com/in/aditya-kalgutkar",
+  /** Flip to false when you're fully booked; the nav and contact update. */
+  available: true,
+  title: "Aditya Kalgutkar — Freelance Web Developer",
+  description:
+    "Freelance web developer building Shopify stores, WordPress and WooCommerce sites, and React / Next.js front ends for businesses that care how their website works.",
+};
+
+export const NAV = [
+  { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ];
+
+/* ------------------------------------------------------------- projects */
+
+/** A rectangle in percent of the screenshot, for the hero wireframe view. */
+export type Block = {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  label?: string;
+  kind?: "text" | "media" | "action" | "nav";
+};
+
+export type Project = {
+  slug: string;
+  name: string;
+  /** One line: what the thing is */
+  kind: string;
+  summary: string;
+  role: string;
+  stack: string[];
+  highlights: string[];
+  image: string;
+  url: string | null;
+  /** internal links open in the same tab */
+  internal?: boolean;
+  /** Wireframe used by the hero's build viewer */
+  blueprint?: Block[];
+};
+
+export const PROJECTS: Project[] = [
+  {
+    slug: "overstitch",
+    name: "Overstitch",
+    kind: "Shopify fashion store",
+    summary:
+      "A streetwear label selling direct on Shopify. The store needed to feel like the brand on a phone screen, where most of its customers shop.",
+    role: "Theme customisation, UI enhancements and performance work on the live store.",
+    stack: ["Shopify", "Liquid", "JavaScript", "SCSS"],
+    highlights: [
+      "Responsive theme customisation across collection and product pages",
+      "Campaign-style hero for new drops",
+      "Performance tuning on a media-heavy storefront",
+    ],
+    image: "/images/projects/overstitch.png",
+    url: "https://overstitch.store",
+    blueprint: [
+      { x: 2, y: 2, w: 20, h: 3, kind: "nav", label: "Navigation" },
+      { x: 44, y: 1.5, w: 12, h: 4, kind: "nav", label: "Logo" },
+      { x: 89, y: 2, w: 9, h: 3, kind: "nav", label: "Cart" },
+      { x: 0, y: 7.5, w: 100, h: 75, kind: "media", label: "Campaign image" },
+      { x: 36, y: 57, w: 28, h: 6, kind: "text", label: "Headline" },
+      { x: 45, y: 68, w: 10, h: 5, kind: "action", label: "Shop now" },
+      { x: 2.5, y: 86, w: 14, h: 3, kind: "text", label: "Collection title" },
+      { x: 0, y: 92, w: 24, h: 8, kind: "media", label: "Product" },
+      { x: 25, y: 92, w: 24, h: 8, kind: "media", label: "Product" },
+      { x: 50, y: 92, w: 24, h: 8, kind: "media", label: "Product" },
+      { x: 75, y: 92, w: 25, h: 8, kind: "media", label: "Product" },
+    ],
+  },
+  {
+    slug: "belle-helene",
+    name: "La Belle Hélène",
+    kind: "Boutique resort website",
+    summary:
+      "The site for a boutique resort covering stays, yachts, weddings and events. Photography carries the brand, so the build had to stay out of its way.",
+    role: "Front-end development on WordPress, including the motion work.",
+    stack: ["WordPress", "PHP", "GSAP", "JavaScript"],
+    highlights: [
+      "GSAP-driven page motion kept smooth on mobile",
+      "Fully responsive layouts built around large imagery",
+      "Enquiry-led navigation for stays and events",
+    ],
+    image: "/images/projects/belle-helene.png",
+    url: "https://bellehelene.com",
+    blueprint: [
+      { x: 1.5, y: 2, w: 22, h: 8, kind: "nav", label: "Logo" },
+      { x: 52, y: 4, w: 36, h: 3, kind: "nav", label: "Navigation" },
+      { x: 89, y: 3, w: 9, h: 5, kind: "action", label: "Enquire" },
+      { x: 0, y: 12, w: 100, h: 88, kind: "media", label: "Full-bleed photography" },
+      { x: 45, y: 90, w: 10, h: 6, kind: "action", label: "Immerse" },
+    ],
+  },
+  {
+    slug: "nedsindia",
+    name: "NedsIndia",
+    kind: "Technology company website",
+    summary:
+      "The main site for NEDS, a company offering web development, mobile apps, AI solutions, news CMS and e-commerce platforms to businesses and institutions.",
+    // TODO(aditya): describe your exact contribution here.
+    role: "Website build for the company's main marketing site.",
+    stack: ["React", "Python"],
+    highlights: [
+      "Dark, type-led hero introducing the service range",
+      "Service, product and portfolio sections",
+      "Client login and enquiry entry points",
+    ],
+    image: "/images/projects/nedsindia.png",
+    url: "https://nedsindia.com",
+    blueprint: [
+      { x: 2, y: 1, w: 6, h: 4, kind: "nav", label: "Logo" },
+      { x: 12, y: 1.5, w: 50, h: 3, kind: "nav", label: "Navigation" },
+      { x: 84, y: 1, w: 14, h: 4, kind: "action", label: "Get started" },
+      { x: 1, y: 10, w: 28, h: 32, kind: "media", label: "Background type" },
+      { x: 24, y: 26, w: 52, h: 25, kind: "text", label: "Headline" },
+      { x: 24, y: 56, w: 42, h: 19, kind: "text", label: "Introduction" },
+      { x: 24, y: 80, w: 10, h: 5, kind: "action", label: "Get started" },
+      { x: 36, y: 80, w: 9, h: 5, kind: "action", label: "Portfolio" },
+    ],
+  },
+  {
+    slug: "chess",
+    name: "Chess",
+    kind: "Interactive chess-inspired site",
+    summary:
+      "A personal project: a portfolio told as a game of chess. As you scroll, a real board plays Scholar's Mate, and at the end the final move is yours.",
+    role: "Concept, design and development.",
+    stack: ["Next.js", "TypeScript", "Framer Motion", "GSAP"],
+    highlights: [
+      "A small rules engine written from scratch: castling, en passant, promotion, checkmate",
+      "Scroll-driven board that plays the game move by move",
+      "Custom vector piece set",
+    ],
+    image: "/images/projects/chess.png",
+    url: "/chess",
+    internal: true,
+  },
+  {
+    slug: "nedsindia-news",
+    name: "NedsIndia News",
+    kind: "Hindi news portal",
+    summary:
+      "A Hindi-language news portal with breaking-news ticker, category navigation and a trending rail.",
+    // TODO(aditya): confirm the live URL and your contribution.
+    role: "Development of the news portal front end.",
+    stack: ["React", "Python"],
+    highlights: [],
+    image: "/images/projects/nedsindia-news.png",
+    url: "https://nedsindia.com",
+  },
+  {
+    slug: "infoaccts",
+    name: "Infoaccts",
+    kind: "Accounting firm website",
+    summary:
+      "A corporate site for a financial accounting firm, with interactive sections and ongoing maintenance.",
+    role: "Responsive build and ongoing maintenance.",
+    stack: ["Node.js", "JavaScript", "SCSS"],
+    highlights: [],
+    image: "/images/projects/infoaccts.png",
+    url: "https://infoaccts.com",
+  },
+  {
+    slug: "travco",
+    name: "Travco Education",
+    kind: "Education consultancy",
+    summary:
+      "Landing pages for an international education consultancy guiding students towards MBBS programmes.",
+    role: "Animated landing pages, accessibility improvements and performance work.",
+    stack: ["Node.js", "GSAP", "SCSS"],
+    highlights: [],
+    image: "/images/projects/travco.png",
+    url: "https://travcoeducation.com",
+  },
+];
+
+/** The four projects shown as full case studies; the rest are listed. */
+export const FEATURED = ["overstitch", "belle-helene", "nedsindia", "chess"];
+
+/* ------------------------------------------------------------- services */
 
 export const SERVICES = [
   {
-    num: "01",
-    title: "WordPress Development",
-    desc: "Custom themes, WooCommerce stores, plugin integration, and long-term maintenance. Built to perform and built to last.",
+    title: "Custom websites",
+    body: "Business sites and landing pages designed around what you need visitors to do, then built cleanly from scratch.",
+    includes: ["Business websites", "Landing pages", "Design to code"],
   },
   {
-    num: "02",
-    title: "Shopify Development",
-    desc: "Theme customization, store setup, app integration, and performance tuning for conversion-ready storefronts.",
+    title: "WordPress & WooCommerce",
+    body: "Custom themes, block-friendly editing, WooCommerce stores and plugin integrations your team can manage day to day.",
+    includes: ["Custom themes", "WooCommerce", "Integrations"],
   },
   {
-    num: "03",
-    title: "Custom Web Development",
-    desc: "React, Next.js, Angular, and TypeScript applications — architected cleanly and delivered with precision.",
+    title: "Shopify",
+    body: "Theme customisation in Liquid, new store setup, app integration and the small details that make a store feel like the brand.",
+    includes: ["Liquid themes", "Store setup", "App integration"],
   },
   {
-    num: "04",
-    title: "Landing Pages",
-    desc: "Speed-first, conversion-focused pages that load in under a second and guide visitors to act.",
+    title: "React & Next.js",
+    body: "Front ends and web apps in React, Next.js and Angular with TypeScript, structured so the next developer can find their way around.",
+    includes: ["Next.js sites", "Web apps", "Angular & TypeScript"],
   },
   {
-    num: "05",
-    title: "Website Optimization",
-    desc: "Core Web Vitals, SEO, accessibility, and performance audits that move real business metrics.",
+    title: "Redesigns",
+    body: "Bringing an existing site up to date without losing what already works: content, search rankings and the integrations you rely on.",
+    includes: ["Audits", "Rebuilds", "Migrations"],
   },
   {
-    num: "06",
-    title: "Maintenance & Support",
-    desc: "Updates, backups, bug fixes, and reliable long-term support so you can focus on your business.",
+    title: "Performance, SEO & care",
+    body: "Core Web Vitals, technical SEO, accessibility fixes, updates and backups, plus someone to call when something breaks.",
+    includes: ["Core Web Vitals", "Technical SEO", "Maintenance"],
   },
 ];
 
-export const PROJECTS = [
-  {
-    name: "Chess",
-    type: "Chess Animated Site",
-    image: "/images/projects/chess.png",
-    stack: ["NextJs"],
-    desc: "Chess Inspired website with subtle animation",
-    url: "/chess",
-    color: "#C8FF57",
-  },
-  {
-    name: "Overstitch",
-    type: "Shopify Fashion Store",
-    image: "/images/projects/overstitch.png",
-    stack: ["Shopify", "Liquid", "JavaScript", "SCSS"],
-    desc: "Responsive theme customization, UI enhancements, and performance optimization for a growing fashion brand.",
-    url: "https://overstitch.store",
-    color: "#C8FF57",
-  },
-  {
-    name: "NedsIndia",
-    type: "Main portfolio",
-    image: "/images/projects/nedsindia.png",
-    stack: ["React", "Python"],
-    desc: "Provides digital business solution",
-    url: "https://nedsindia.com",
-    color: "#C8FF57",
-  },
-  {
-    name: "NedsIndia News",
-    type: "News portal - Neds India",
-    image: "/images/projects/nedsindia-news.png",
-    stack: ["React", "Python"],
-    desc: "Digital news Portal",
-    url: "https://nedsindia.com",
-    color: "#C8FF57",
-  },
+/* --------------------------------------------------------- capabilities */
 
-  // {
-  //   name: "La Belle Hélène",
-  //   type: "Luxury Resort Website",
-  //   stack: ["WordPress", "PHP", "GSAP", "JavaScript"],
-  //   desc: "Premium frontend development with silky GSAP animations and fully responsive luxury UI for a boutique resort.",
-  //   url: "https://bellehelene.com",
-  //   color: "#FFD57E",
-  // },
-  // {
-  //   name: "Infoaccts",
-  //   type: "Corporate Finance Site",
-  //   stack: ["Node.js", "JavaScript", "SCSS"],
-  //   desc: "Responsive corporate site with interactive sections and reliable ongoing maintenance for an accounting firm.",
-  //   url: "https://infoaccts.com",
-  //   color: "#7EC8FF",
-  // },
-  // {
-  //   name: "Travco Education",
-  //   type: "Education Consultancy",
-  //   stack: ["Node.js", "GSAP", "SCSS"],
-  //   desc: "Animated landing pages, accessibility improvements, and performance optimization for an international consultancy.",
-  //   url: "https://travcoeducation.com",
-  //   color: "#FF7EC8",
-  // },
+export const CAPABILITIES = [
+  { group: "Commerce", items: ["Shopify", "Liquid", "WooCommerce"] },
+  { group: "Content sites", items: ["WordPress", "PHP", "Custom themes"] },
+  {
+    group: "Applications",
+    items: ["React", "Next.js", "Angular", "TypeScript", "Node.js"],
+  },
+  { group: "Interface", items: ["Tailwind CSS", "SCSS", "GSAP", "Framer Motion"] },
+  {
+    group: "Quality",
+    items: ["Core Web Vitals", "Technical SEO", "Accessibility"],
+  },
 ];
+
+/* ----------------------------------------------------------- principles */
+
+export const PRINCIPLES = [
+  {
+    title: "You always know where things stand",
+    body: "A clear scope before work starts, regular progress updates, and honest answers when something will take longer than planned.",
+  },
+  {
+    title: "Delivery you can plan around",
+    body: "Timelines agreed up front and broken into milestones you can review, so launch day isn't a surprise.",
+  },
+  {
+    title: "Built for phones first",
+    body: "Layouts are designed and tested on small screens before large ones, because that's where most visitors arrive.",
+  },
+  {
+    title: "Code someone else can maintain",
+    body: "Readable structure, sensible naming and no clever shortcuts, so your site doesn't depend on one person to keep running.",
+  },
+  {
+    title: "Details get checked",
+    body: "Spacing, states, broken links, slow images and keyboard access are reviewed before handover, not left for you to find.",
+  },
+  {
+    title: "Still here after launch",
+    body: "Fixes, updates and small changes after go-live, with ongoing maintenance available if you want it.",
+  },
+];
+
+/* ------------------------------------------------------------------ FAQ */
 
 export const FAQS = [
   {
-    q: "What types of websites do you build?",
-    a: "Business websites, e-commerce stores (WordPress/Shopify), custom web apps (React/Next.js/Angular), and high-converting landing pages.",
+    q: "What kinds of projects do you take on?",
+    a: "Business websites, Shopify and WooCommerce stores, landing pages, redesigns and React or Next.js front ends. If you're not sure your project fits, send it over and I'll tell you honestly.",
   },
   {
-    q: "Can you redesign my existing website?",
-    a: "Yes — redesigns are a core part of my work. Whether you need a fresh visual layer or a full rebuild, I start from your goals, not a template.",
+    q: "Can you redesign the site I already have?",
+    a: "Yes. I start from what's working today — content, rankings, integrations — and decide with you whether it needs a refresh or a rebuild.",
   },
   {
-    q: "How long does it take to build a website?",
-    a: "Simple sites and landing pages: 1–2 weeks. More complex projects: several weeks depending on scope. I share a clear timeline upfront.",
+    q: "How long does a project take?",
+    a: "A landing page or small site usually takes one to two weeks. Larger builds take several weeks depending on scope. You'll get a timeline before we start.",
   },
   {
-    q: "Will my site be mobile-friendly?",
-    a: "Every site I build is mobile-first. It is tested across devices and screen sizes before delivery.",
+    q: "How is pricing worked out?",
+    a: "Per project, based on scope. Send a short brief and I'll reply with a clear quote and what it includes.",
   },
   {
-    q: "Do you handle SEO?",
-    a: "Yes — technical SEO, Core Web Vitals, semantic HTML, meta setup, and accessibility are built into every project by default.",
-  },
-  {
-    q: "Can you integrate third-party tools?",
-    a: "Yes: Meta Pixel, WhatsApp Chat, payment gateways, CRMs, booking systems, and more. If it has an API or embed, we can wire it up.",
-  },
-  {
-    q: "How does pricing work?",
-    a: "Every project is different, so I price based on scope. Reach out with your brief and I'll send a clear quote — no hidden fees.",
-  },
-  {
-    q: "How do I get started?",
-    a: "Send me a message via the contact form below or email me directly. I typically respond within 24 hours.",
+    q: "Can you connect the tools we already use?",
+    a: "Usually, yes: payment gateways, analytics and Meta Pixel, WhatsApp chat, CRMs and booking systems. If it has an API or an embed, it can be wired in.",
   },
 ];
 
-export const SKILLS = [
-  "WordPress",
-  "Shopify",
-  "React",
-  "Next.js",
-  "Angular",
-  "TypeScript",
-  "Node.js",
-  "GSAP",
-  "WooCommerce",
-  "Tailwind CSS",
-  "PHP",
-  "SCSS",
-  "Liquid",
-  "Core Web Vitals",
-  "SEO",
-];
-
-export const WHY_WORK_ITEMS = [
-  {
-    icon: "⚡",
-    label: "Mobile-First",
-    desc: "Every build starts with the smallest screen and scales up — not the other way around.",
-  },
-  {
-    icon: "🧹",
-    label: "Clean Code",
-    desc: "Readable, maintainable, and scalable. Future-you (or your next dev) will thank you.",
-  },
-  {
-    icon: "🚀",
-    label: "Fast by Default",
-    desc: "Sub-second load times, optimized assets, and Core Web Vitals scores that matter.",
-  },
-  {
-    icon: "🎨",
-    label: "UI/UX Focused",
-    desc: "Design decisions grounded in usability, not just aesthetics. Users notice the difference.",
-  },
-  {
-    icon: "💬",
-    label: "Clear Communication",
-    desc: "Regular updates, honest timelines, and zero ghosting. You always know where things stand.",
-  },
-  {
-    icon: "🔧",
-    label: "Post-Launch Support",
-    desc: "I don't disappear after delivery. Ongoing maintenance keeps your site healthy and secure.",
-  },
-];
-
-export const HERO_STATS = [
-  { val: "2+", label: "Years Experience" },
-  { val: "20+", label: "Projects Delivered" },
-  { val: "97", label: "Avg. Lighthouse Score" },
-  { val: "24h", label: "Response Time" },
+export const PROJECT_TYPES = [
+  "Business website",
+  "Online store",
+  "Redesign",
+  "Web app",
+  "Landing page",
+  "Something else",
 ];

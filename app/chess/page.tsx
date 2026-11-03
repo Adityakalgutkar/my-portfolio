@@ -1,37 +1,19 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, JetBrains_Mono } from "next/font/google";
-import ChessPortfolio from "@/components/chess/chess-portfolio";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+import ChessSite from "@/components/chess/chess-site";
 
 export const metadata: Metadata = {
-  title: "Aditya Kalgutkar — Code as Calculated as Chess",
+  title: "Chess — Code as calculated as chess",
   description:
-    "Chess-themed portfolio showcasing web development projects, skills, and services.",
+    "A portfolio told as a game of chess. Scroll to watch Scholar's Mate play out, then deliver the final move yourself on a fully playable board.",
+  alternates: { canonical: "/chess" },
+  openGraph: {
+    title: "Code as calculated as chess — Aditya Kalgutkar",
+    description:
+      "A portfolio told as a game of chess, with a playable board built on a hand-written rules engine.",
+    url: "/chess",
+  },
 };
 
 export default function ChessPage() {
-  return (
-    <div
-      className={`${playfair.variable} ${inter.variable} ${jetbrains.variable}`}
-    >
-      <ChessPortfolio />
-    </div>
-  );
+  return <ChessSite />;
 }
