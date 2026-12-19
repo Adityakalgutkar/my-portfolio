@@ -71,7 +71,7 @@ export default function BuildViewer({ projects }: { projects: Project[] }) {
           >
             <Image
               key={project.slug}
-              src={project.image}
+              src={project.image!}
               alt={`${project.name} — finished site`}
               fill
               priority={active === 0}

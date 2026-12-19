@@ -448,7 +448,11 @@ function ProjectDialog({ project: p, onClose }: { project: Project; onClose: () 
     >
       <div role="dialog" aria-modal="true" aria-labelledby="project-title" className="side-white mx-auto max-w-4xl rounded-sm">
         <div className="relative aspect-[1912/970] overflow-hidden rounded-t-sm bg-[var(--sq-light)]">
-          <Image src={p.image} alt={`${p.name} homepage`} fill sizes="(min-width: 900px) 56rem, 100vw" className="object-cover object-top" />
+          {p.image ? (
+            <Image src={p.image} alt={`${p.name} homepage`} fill sizes="(min-width: 900px) 56rem, 100vw" className="object-cover object-top" />
+          ) : (
+            <span className="absolute inset-0 grid place-items-center text-[var(--muted-text)]">Screenshot coming soon</span>
+          )}
         </div>
         <div className="grid gap-8 p-6 md:grid-cols-[1fr_15rem] md:p-10">
           <div>

@@ -25,7 +25,7 @@ export default function Work() {
             Selected work
           </h2>
           <p className="max-w-[44ch] self-end text-[1.05rem] leading-relaxed text-muted lg:col-span-5">
-            Online stores, company sites and one experiment of my own. Each
+            Online stores, charity and event sites, and one experiment of my own. Each
             entry says what the project is, what I was responsible for, and
             links to the live site.
           </p>
@@ -44,19 +44,21 @@ export default function Work() {
           <ul className="border-t border-ink">
             {more.map((p) => (
               <li key={p.slug} className="border-b border-line">
-                <a
-                  href={p.url ?? "#"}
-                  {...linkProps(p)}
-                  className="group grid grid-cols-[5.5rem_1fr_auto] items-center gap-4 py-4 sm:grid-cols-[7rem_1.2fr_1fr_auto] md:gap-8"
-                >
-                  <span className="relative block aspect-[1912/970] overflow-hidden rounded-[3px] border border-line">
-                    <Image
-                      src={p.image}
-                      alt=""
-                      fill
-                      sizes="112px"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    />
+                <MoreRow project={p}>
+                  <span className="relative block aspect-[1912/970] overflow-hidden rounded-[3px] border border-line bg-paper-2">
+                    {p.image ? (
+                      <Image
+                        src={p.image}
+                        alt=""
+                        fill
+                        sizes="112px"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <span className="absolute inset-0 grid place-items-center text-[0.7rem] text-muted">
+                        Coming soon
+                      </span>
+                    )}
                   </span>
                   <span>
                     <span className="semi-wide block text-lg font-bold tracking-[-0.02em] md:text-2xl">
@@ -68,20 +70,38 @@ export default function Work() {
                     {p.kind}
                     <span className="block text-sm">{p.stack.join(", ")}</span>
                   </span>
-                  <span
-                    aria-hidden
-                    className="text-xl transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  >
-                    ↗
-                  </span>
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
+                  {p.url ? (
+                    <>
+                      <span
+                        aria-hidden
+                        className="text-xl transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      >
+                        ↗
+                      </span>
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </>
+                  ) : (
+                    <span className="text-sm text-muted">In progress</span>
+                  )}
+                </MoreRow>
               </li>
             ))}
           </ul>
         </div>
       </div>
     </section>
+  );
+}
+
+const ROW =
+  "group grid grid-cols-[5.5rem_1fr_auto] items-center gap-4 py-4 sm:grid-cols-[7rem_1.2fr_1fr_auto] md:gap-8";
+
+function MoreRow({ project: p, children }: { project: Project; children: React.ReactNode }) {
+  if (!p.url) return <div className={ROW}>{children}</div>;
+  return (
+    <a href={p.url} {...linkProps(p)} className={ROW}>
+      {children}
+    </a>
   );
 }
 
@@ -109,7 +129,7 @@ function CaseStudy({ project: p, flip }: { project: Project; flip: boolean }) {
         >
           <span className="relative block aspect-[1912/970]">
             <Image
-              src={p.image}
+              src={p.image!}
               alt={`${p.name} homepage`}
               fill
               sizes="(min-width: 1024px) 62vw, 100vw"

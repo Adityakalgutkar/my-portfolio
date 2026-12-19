@@ -1,7 +1,7 @@
 import BuildViewer from "@/components/site/build-viewer";
 import { PROJECTS, SITE } from "@/lib/data";
 
-const VIEWER = ["overstitch", "nedsindia", "belle-helene"]
+const VIEWER = ["goa-marathon", "overstitch", "shanti-niketan"]
   .map((slug) => PROJECTS.find((p) => p.slug === slug)!)
   .filter(Boolean);
 
