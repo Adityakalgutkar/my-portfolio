@@ -16,6 +16,10 @@ export const SITE = {
   linkedin: "https://linkedin.com/in/aditya-kalgutkar",
   /** Flip to false when you're fully booked; the nav and contact update. */
   available: true,
+  /** One line under your name in the hero. Edit as projects change; set to null to hide. */
+  now: { label: "Currently building", what: "a website for Ente Keralam, a Kerala restaurant in Goa" } as
+    | { label: string; what: string }
+    | null,
   title: "Aditya Kalgutkar — Freelance Web Developer",
   description:
     "Freelance web developer building Shopify stores, WordPress and WooCommerce sites, and React / Next.js front ends for businesses that care how their website works.",

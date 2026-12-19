@@ -45,7 +45,7 @@ export default function BuildViewer({ projects }: { projects: Project[] }) {
 
   return (
     <figure className="fade-in [animation-delay:350ms]">
-      <div className="overflow-hidden rounded-md border border-ink/15 bg-paper-2 shadow-[0_30px_60px_-30px_rgba(15,21,32,0.45)]">
+      <div className="overflow-hidden rounded-md border border-ink/15 bg-paper-2 shadow-[0_30px_60px_-30px_rgba(27,26,23,0.35)]">
         <div className="flex h-9 items-center justify-between border-b border-ink/10 bg-paper px-3.5 text-[0.8rem] text-muted">
           <span className="truncate">{project.internal ? "adityakalgutkar.com/chess" : host}</span>
           <span className="hidden sm:inline">{project.kind}</span>
@@ -160,7 +160,7 @@ function Blueprint({ project }: { project: Project }) {
       className="absolute inset-0 bg-paper-2"
       style={{
         backgroundImage:
-          "linear-gradient(to right, rgba(31,79,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(31,79,255,0.08) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(42,79,215,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(42,79,215,0.08) 1px, transparent 1px)",
         backgroundSize: "calc(100% / 24) calc(100% / 12)",
       }}
     >
@@ -175,9 +175,9 @@ function Blueprint({ project }: { project: Project }) {
             height: `${b.h}%`,
             background:
               b.kind === "action"
-                ? "rgba(31,79,255,0.12)"
+                ? "rgba(42,79,215,0.12)"
                 : b.kind === "text"
-                  ? "rgba(31,79,255,0.05)"
+                  ? "rgba(42,79,215,0.05)"
                   : "transparent",
           }}
         >

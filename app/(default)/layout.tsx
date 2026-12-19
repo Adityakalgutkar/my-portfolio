@@ -1,5 +1,6 @@
 import Nav from "@/components/site/nav";
 import Footer from "@/components/site/footer";
+import ChessHint from "@/components/site/chess-hint";
 
 export default function DefaultLayout({
   children,
@@ -14,6 +15,7 @@ export default function DefaultLayout({
       <Nav />
       <main id="main">{children}</main>
       <Footer />
+      <ChessHint />
     </>
   );
 }

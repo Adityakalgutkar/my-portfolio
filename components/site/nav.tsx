@@ -5,7 +5,7 @@ import { NAV, SITE } from "@/lib/data";
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`wide text-[1.35rem] font-extrabold tracking-[-0.04em] ${className}`}>
+    <span className={`wide text-[1.35rem] font-bold tracking-[-0.03em] ${className}`}>
       AK<span className="text-cobalt">.</span>
     </span>
   );
@@ -110,7 +110,7 @@ export default function Nav() {
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="semi-wide flex items-baseline justify-between py-4 text-[2.25rem] font-bold tracking-[-0.03em]"
+                  className="semi-wide flex items-baseline justify-between py-4 text-[2.25rem] font-semibold tracking-[-0.03em]"
                 >
                   {l.label}
                   <span aria-hidden className="text-base font-normal text-muted">

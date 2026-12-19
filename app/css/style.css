@@ -6,20 +6,21 @@
 
 /*
   Portfolio tokens.
-  Cool paper + blue-black ink, with the cobalt from the AK logo as the one accent.
+  Warm off-white paper + soft black ink, with the cobalt from the AK logo
+  as the only accent. Kept quiet on purpose: the work carries the colour.
 */
 :root {
-  --paper: #eef0f2;
-  --paper-2: #e3e6ea;
-  --ink: #0f1520;
-  --ink-2: #1b2331;
-  --muted: #566070;
-  --line: #c6ccd4;
-  --cobalt: #1f4fff;
-  --cobalt-ink: #1638c4;
-  --signal: #14a05a;
-  --on-ink: #eef0f2;
-  --on-ink-muted: #98a2b3;
+  --paper: #f6f4ef;
+  --paper-2: #ece9e2;
+  --ink: #1b1a17;
+  --ink-2: #2a2925;
+  --muted: #6e6a62;
+  --line: #dcd7cd;
+  --cobalt: #2a4fd7;
+  --cobalt-ink: #2140b3;
+  --signal: #2f9d62;
+  --on-ink: #f6f4ef;
+  --on-ink-muted: #a8a399;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -87,12 +88,12 @@
   }
 }
 
-/* Width axis of Archivo is the site's typographic voice. */
+/* One face, one width: Archivo at its normal width throughout. */
 @utility wide {
-  font-stretch: 125%;
+  font-stretch: 100%;
 }
 @utility semi-wide {
-  font-stretch: 112%;
+  font-stretch: 100%;
 }
 @utility condensed {
   font-stretch: 80%;

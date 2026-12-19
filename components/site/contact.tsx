@@ -17,7 +17,7 @@ export default function Contact() {
       <div className="wrap pb-12 pt-20 md:pt-32">
         <h2
           id="contact-title"
-          className="wide max-w-[14ch] text-[clamp(2.5rem,7vw,6.5rem)] font-extrabold leading-[0.95] tracking-[-0.045em]"
+          className="wide max-w-[14ch] text-[clamp(2.5rem,7vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.03em]"
         >
           Have a project in mind?
         </h2>
@@ -33,7 +33,7 @@ export default function Contact() {
               <p className="mb-2 text-sm text-on-ink-muted">Email</p>
               <a
                 href={`mailto:${SITE.email}`}
-                className="semi-wide link-draw break-all text-[clamp(1.25rem,2.2vw,1.75rem)] font-bold tracking-[-0.02em]"
+                className="semi-wide link-draw break-all text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold tracking-[-0.02em]"
               >
                 {SITE.email}
               </a>
@@ -63,7 +63,7 @@ export default function Contact() {
           <div className="lg:col-span-6 lg:col-start-7">
             {state === "sent" ? (
               <div role="status" className="border-t border-on-ink/25 pt-8">
-                <p className="semi-wide text-2xl font-bold tracking-[-0.02em]">Enquiry sent.</p>
+                <p className="semi-wide text-2xl font-semibold tracking-[-0.02em]">Enquiry sent.</p>
                 <p className="mt-3 max-w-[40ch] leading-relaxed text-on-ink/80">
                   Thanks — I&apos;ll reply to {sentTo.current || "your email"} soon.
                   If it&apos;s urgent, email {SITE.email} directly.

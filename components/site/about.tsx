@@ -21,7 +21,7 @@ export default function About() {
           <div className="lg:col-span-7 lg:col-start-6">
             <h2
               id="about-title"
-              className="semi-wide balance text-[clamp(1.9rem,3.6vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em]"
+              className="semi-wide balance text-[clamp(1.9rem,3.6vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.025em]"
             >
               I&apos;m Aditya. I look after the parts of a website most people
               never notice, until they go wrong.
@@ -72,7 +72,7 @@ export default function About() {
         <div className="wrap py-20 md:py-28">
           <h2
             id="principles-title"
-            className="semi-wide mb-12 max-w-[20ch] text-[clamp(1.9rem,3.6vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] md:mb-16"
+            className="semi-wide mb-12 max-w-[20ch] text-[clamp(1.9rem,3.6vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.025em] md:mb-16"
           >
             What working together looks like
           </h2>

@@ -12,13 +12,23 @@ export default function Hero() {
       aria-labelledby="hero-title"
       className="wrap pb-20 pt-28 md:pb-28 md:pt-36"
     >
-      <p className="fade-in mb-6 text-[0.95rem] text-muted md:mb-8">
-        {SITE.name}, freelance web developer in {SITE.location}
-      </p>
+      <div className="fade-in mb-6 flex flex-col gap-2 text-[0.95rem] text-muted md:mb-8">
+        <p>
+          {SITE.name}, freelance web developer in {SITE.location}
+        </p>
+        {SITE.now && (
+          <p className="flex items-center gap-2.5">
+            <span className="live-dot shrink-0" aria-hidden />
+            <span>
+              <span className="text-ink">{SITE.now.label}:</span> {SITE.now.what}
+            </span>
+          </p>
+        )}
+      </div>
 
       <h1
         id="hero-title"
-        className="wide max-w-[17ch] text-[clamp(2.5rem,7.2vw,7.25rem)] font-extrabold leading-[0.95] tracking-[-0.045em]"
+        className="wide max-w-[17ch] text-[clamp(2.4rem,5.6vw,5.5rem)] font-semibold leading-[1] tracking-[-0.03em]"
       >
         <span className="rise-line">
           <span>Engineered</span>

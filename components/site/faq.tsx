@@ -6,7 +6,7 @@ export default function Faq() {
       <div className="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12">
         <h2
           id="faq-title"
-          className="semi-wide text-[clamp(1.9rem,3.6vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.035em] lg:col-span-4"
+          className="semi-wide text-[clamp(1.9rem,3.6vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.025em] lg:col-span-4"
         >
           Questions clients ask first
         </h2>

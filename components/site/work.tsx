@@ -20,7 +20,7 @@ export default function Work() {
         <header className="mb-16 grid gap-6 md:mb-24 lg:grid-cols-12">
           <h2
             id="work-title"
-            className="wide text-[clamp(2.25rem,5vw,4.5rem)] font-extrabold leading-none tracking-[-0.04em] lg:col-span-7"
+            className="wide text-[clamp(2.25rem,5vw,4.5rem)] font-semibold leading-none tracking-[-0.03em] lg:col-span-7"
           >
             Selected work
           </h2>
@@ -38,7 +38,7 @@ export default function Work() {
         </ol>
 
         <div className="mt-28 md:mt-40">
-          <h3 className="semi-wide mb-6 text-xl font-bold tracking-[-0.02em]">
+          <h3 className="semi-wide mb-6 text-xl font-semibold tracking-[-0.02em]">
             More projects
           </h3>
           <ul className="border-t border-ink">
@@ -61,7 +61,7 @@ export default function Work() {
                     )}
                   </span>
                   <span>
-                    <span className="semi-wide block text-lg font-bold tracking-[-0.02em] md:text-2xl">
+                    <span className="semi-wide block text-lg font-semibold tracking-[-0.02em] md:text-2xl">
                       {p.name}
                     </span>
                     <span className="text-sm text-muted sm:hidden">{p.kind}</span>
@@ -112,7 +112,7 @@ function CaseStudy({ project: p, flip }: { project: Project; flip: boolean }) {
         <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b border-ink pb-4 lg:col-span-12">
           <h3
             id={`p-${p.slug}`}
-            className="wide text-[clamp(2rem,4.6vw,4rem)] font-extrabold leading-[0.95] tracking-[-0.045em]"
+            className="wide text-[clamp(2rem,4.6vw,4rem)] font-semibold leading-[0.95] tracking-[-0.03em]"
           >
             {p.name}
           </h3>
