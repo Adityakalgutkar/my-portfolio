@@ -16,33 +16,21 @@ export const SITE = {
   linkedin: "https://linkedin.com/in/aditya-kalgutkar",
   /** Flip to false when you're fully booked; the nav and contact update. */
   available: true,
-  /** One line under your name in the hero. Edit as projects change; set to null to hide. */
-  now: { label: "Currently building", what: "a website for Ente Keralam, a Kerala restaurant in Goa" } as
-    | { label: string; what: string }
-    | null,
+  /** A short "what I'm working on" note on the home page. Set to null to hide. */
+  now: "Currently building a website for Ente Keralam, a Kerala restaurant in Goa." as string | null,
   title: "Aditya Kalgutkar — Freelance Web Developer",
   description:
     "Freelance web developer building Shopify stores, WordPress and WooCommerce sites, and React / Next.js front ends for businesses that care how their website works.",
 };
 
 export const NAV = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/work" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /* ------------------------------------------------------------- projects */
-
-/** A rectangle in percent of the screenshot, for the hero wireframe view. */
-export type Block = {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  label?: string;
-  kind?: "text" | "media" | "action" | "nav";
-};
 
 export type Project = {
   slug: string;
@@ -58,8 +46,7 @@ export type Project = {
   url: string | null;
   /** internal links open in the same tab */
   internal?: boolean;
-  /** Wireframe used by the hero's build viewer */
-  blueprint?: Block[];
+
 };
 
 export const PROJECTS: Project[] = [
@@ -78,18 +65,6 @@ export const PROJECTS: Project[] = [
     ],
     image: "/images/projects/goa-marathon.jpg",
     url: "https://goamarathon.org",
-    blueprint: [
-      { x: 19, y: 1, w: 14, h: 5.5, kind: "nav", label: "Logo" },
-      { x: 41, y: 1.5, w: 24, h: 4.5, kind: "nav", label: "Navigation" },
-      { x: 74.5, y: 1.5, w: 6, h: 4.5, kind: "action", label: "Register" },
-      { x: 0, y: 8, w: 100, h: 5, kind: "nav", label: "Race-day bar" },
-      { x: 0, y: 13, w: 100, h: 87, kind: "media", label: "Photo slider" },
-      { x: 19, y: 31, w: 22, h: 4, kind: "text", label: "Race date" },
-      { x: 19, y: 37, w: 39, h: 28, kind: "text", label: "Headline" },
-      { x: 19, y: 68, w: 25, h: 7, kind: "text", label: "Tagline" },
-      { x: 19, y: 80.5, w: 8.5, h: 5, kind: "action", label: "Register now" },
-      { x: 28, y: 80.5, w: 9.5, h: 5, kind: "action", label: "Races" },
-    ],
   },
   {
     slug: "overstitch",
@@ -106,19 +81,6 @@ export const PROJECTS: Project[] = [
     ],
     image: "/images/projects/overstitch.png",
     url: "https://overstitch.store",
-    blueprint: [
-      { x: 2, y: 2, w: 20, h: 3, kind: "nav", label: "Navigation" },
-      { x: 44, y: 1.5, w: 12, h: 4, kind: "nav", label: "Logo" },
-      { x: 89, y: 2, w: 9, h: 3, kind: "nav", label: "Cart" },
-      { x: 0, y: 7.5, w: 100, h: 75, kind: "media", label: "Campaign image" },
-      { x: 36, y: 57, w: 28, h: 6, kind: "text", label: "Headline" },
-      { x: 45, y: 68, w: 10, h: 5, kind: "action", label: "Shop now" },
-      { x: 2.5, y: 86, w: 14, h: 3, kind: "text", label: "Collection title" },
-      { x: 0, y: 92, w: 24, h: 8, kind: "media", label: "Product" },
-      { x: 25, y: 92, w: 24, h: 8, kind: "media", label: "Product" },
-      { x: 50, y: 92, w: 24, h: 8, kind: "media", label: "Product" },
-      { x: 75, y: 92, w: 25, h: 8, kind: "media", label: "Product" },
-    ],
   },
   {
     slug: "child-rescue",
@@ -165,17 +127,6 @@ export const PROJECTS: Project[] = [
     highlights: [],
     image: "/images/projects/shanti-niketan.jpg",
     url: "https://shantiniketangoa.org",
-    blueprint: [
-      { x: 13, y: 2, w: 6.5, h: 8, kind: "nav", label: "Logo" },
-      { x: 33.5, y: 4, w: 32, h: 3.5, kind: "nav", label: "Navigation" },
-      { x: 79.5, y: 3.5, w: 7, h: 5, kind: "action", label: "Apply now" },
-      { x: 46, y: 12, w: 43, h: 66, kind: "media", label: "Hero photo" },
-      { x: 12.7, y: 28, w: 13, h: 4, kind: "text", label: "Eyebrow" },
-      { x: 12.7, y: 33, w: 32, h: 18, kind: "text", label: "Headline" },
-      { x: 12.7, y: 52, w: 18, h: 3, kind: "text", label: "Intro" },
-      { x: 12.7, y: 57.5, w: 12.7, h: 5, kind: "action", label: "Enquire" },
-      { x: 10.5, y: 78, w: 78, h: 14, kind: "text", label: "Key numbers" },
-    ],
   },
   {
     slug: "stylebu",
@@ -203,7 +154,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-/** The four projects shown as full case studies; the rest are listed. */
+/** The four projects shown on the home page, in this order. */
 export const FEATURED = ["goa-marathon", "overstitch", "child-rescue", "chess"];
 
 /* ------------------------------------------------------------- services */
@@ -254,6 +205,27 @@ export const CAPABILITIES = [
   {
     group: "Quality",
     items: ["Core Web Vitals", "Technical SEO", "Accessibility"],
+  },
+];
+
+/* -------------------------------------------------------------- process */
+
+export const PROCESS = [
+  {
+    title: "Conversation and quote",
+    body: "We talk through what the site needs to do, who it's for and when you need it. You get a written scope, price and timeline before anything starts.",
+  },
+  {
+    title: "Plan and design",
+    body: "I map out the pages and content, then design the key screens for phone and desktop so you can see how it will look and work.",
+  },
+  {
+    title: "Build and review",
+    body: "I build the site on a private preview link. You review it as it comes together, and changes happen before launch, not after.",
+  },
+  {
+    title: "Launch and care",
+    body: "I handle the move to your domain, check speed and search basics, and stay on for fixes, updates and ongoing maintenance if you want it.",
   },
 ];
 

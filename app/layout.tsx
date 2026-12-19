@@ -1,16 +1,10 @@
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/newsreader";
 import "./css/style.css";
 
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
 import Script from "next/script";
 import { SITE } from "@/lib/data";
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -38,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f4ef",
+  themeColor: "#fbfaf7",
   width: "device-width",
   initialScale: 1,
 };
@@ -49,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en">
       <body>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-15803G0RQN"

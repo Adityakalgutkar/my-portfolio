@@ -14,25 +14,20 @@ export default function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#eef0f2",
-          color: "#0f1520",
-          padding: "72px 80px",
-          fontFamily: "sans-serif",
+          background: "#fbfaf7",
+          color: "#171716",
+          padding: "80px 88px",
+          fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 44, fontWeight: 800 }}>
-          AK<span style={{ color: "#1f4fff" }}>.</span>
+        <div style={{ display: "flex", fontSize: 30, fontFamily: "sans-serif", fontWeight: 600 }}>
+          Aditya Kalgutkar
         </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 96, fontWeight: 800, letterSpacing: -4, lineHeight: 1 }}>
-            Engineered underneath.
-          </div>
-          <div style={{ fontSize: 96, fontWeight: 800, letterSpacing: -4, lineHeight: 1, color: "#566070" }}>
-            Considered on top.
-          </div>
+        <div style={{ display: "flex", fontSize: 76, lineHeight: 1.1, letterSpacing: -1.5, maxWidth: 960 }}>
+          I design and build websites that are clear, fast and easy to look after.
         </div>
-        <div style={{ display: "flex", fontSize: 30, color: "#566070" }}>
-          Aditya Kalgutkar, freelance web developer — Shopify, WordPress, React & Next.js
+        <div style={{ display: "flex", fontSize: 28, fontFamily: "sans-serif", color: "#6c6a64" }}>
+          Freelance web developer · adityakalgutkar.com
         </div>
       </div>
     ),
