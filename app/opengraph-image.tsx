@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Aditya Kalgutkar — Freelance Web Developer";
+export const alt = "Aditya Kalgutkar — Frontend & Website Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,10 +24,10 @@ export default function OgImage() {
           Aditya Kalgutkar
         </div>
         <div style={{ display: "flex", fontSize: 76, lineHeight: 1.1, letterSpacing: -1.5, maxWidth: 960 }}>
-          I design and build websites that are clear, fast and easy to look after.
+          Websites that look professional, work properly and are easy to run.
         </div>
         <div style={{ display: "flex", fontSize: 28, fontFamily: "sans-serif", color: "#6c6a64" }}>
-          Freelance web developer · adityakalgutkar.com
+          Frontend & website developer · adityakalgutkar.com
         </div>
       </div>
     ),

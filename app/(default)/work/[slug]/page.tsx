@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { ContactCta } from "@/components/site/ui";
 import { PROJECTS } from "@/lib/data";
 
@@ -16,10 +17,21 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const p = PROJECTS.find((x) => x.slug === slug);
   if (!p) return {};
   return {
-    title: p.name,
+    title: `${p.name} case study`,
     description: p.summary,
     alternates: { canonical: `/work/${p.slug}` },
+    openGraph: p.image ? { images: [{ url: p.image }] } : undefined,
   };
+}
+
+/** One section of the case study: label on the left, content on the right. */
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="grid gap-4 border-t border-line py-10 md:grid-cols-12 md:gap-10 md:py-14">
+      <h2 className="text-[1.05rem] font-semibold md:col-span-3">{title}</h2>
+      <div className="max-w-[64ch] space-y-5 leading-relaxed md:col-span-8 md:col-start-5">{children}</div>
+    </section>
+  );
 }
 
 export default async function ProjectPage({ params }: { params: Promise<Params> }) {
@@ -29,6 +41,20 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const p = PROJECTS[index];
   const next = PROJECTS[(index + 1) % PROJECTS.length];
   const host = p.url && !p.internal ? p.url.replace(/^https?:\/\//, "") : null;
+
+  const website =
+    p.internal && p.url ? (
+      <Link href={p.url} className="text-link">
+        Open the site
+      </Link>
+    ) : host ? (
+      <a href={p.url!} target="_blank" rel="noopener noreferrer" className="text-link">
+        {host}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    ) : (
+      <span className="text-ink">Launching soon</span>
+    );
 
   return (
     <>
@@ -40,7 +66,26 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <h1 className="mt-8 font-serif text-[clamp(2.4rem,5vw,3.75rem)] font-normal leading-[1.08] tracking-[-0.015em]">
             {p.name}
           </h1>
-          <p className="mt-2 text-[1.1rem] text-muted">{p.kind}</p>
+          <p className="mt-5 max-w-[60ch] text-[1.15rem] leading-relaxed md:text-[1.25rem]">{p.summary}</p>
+
+          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-6 text-[0.95rem] md:grid-cols-4">
+            <div>
+              <dt className="text-muted">Client</dt>
+              <dd className="mt-1 text-ink">{p.client}</dd>
+            </div>
+            <div>
+              <dt className="text-muted">Year</dt>
+              <dd className="mt-1 text-ink">{p.year}</dd>
+            </div>
+            <div>
+              <dt className="text-muted">Built with</dt>
+              <dd className="mt-1 text-ink">{p.stack.join(", ")}</dd>
+            </div>
+            <div>
+              <dt className="text-muted">Website</dt>
+              <dd className="mt-1">{website}</dd>
+            </div>
+          </dl>
         </header>
 
         <div className="container-page">
@@ -55,68 +100,71 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 className="object-cover object-top"
               />
             ) : (
-              <span className="absolute inset-0 grid place-items-center text-muted">
-                Screenshot coming when the site launches
+              <span className="absolute inset-0 grid place-items-center px-6 text-center text-muted">
+                Screenshots will be added when the site launches.
               </span>
             )}
           </div>
         </div>
 
-        <div className="container-page grid gap-12 py-14 md:grid-cols-12 md:py-20">
-          <div className="md:col-span-7">
-            <h2 className="sr-only">About the project</h2>
-            <p className="text-[1.2rem] leading-relaxed text-ink md:text-[1.3rem]">{p.summary}</p>
+        <div className="container-page pb-6 pt-10 md:pt-16">
+          {p.objective && (
+            <Section title="The objective">
+              <p>{p.objective}</p>
+            </Section>
+          )}
 
-            {p.highlights.length > 0 && (
-              <div className="mt-12">
-                <h2 className="text-[1.05rem] font-semibold">What went into it</h2>
-                <ul className="mt-4 border-t border-line">
-                  {p.highlights.map((h) => (
-                    <li key={h} className="border-b border-line py-3.5">
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <Section title="My role">
+            {p.responsibilities ? (
+              <ul className="space-y-2">
+                {p.responsibilities.map((r) => (
+                  <li key={r} className="flex gap-3">
+                    <span aria-hidden className="text-muted">
+                      –
+                    </span>
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>{p.role}</p>
             )}
-          </div>
+          </Section>
 
-          <aside className="md:col-span-4 md:col-start-9">
-            <dl className="space-y-6 text-[0.98rem]">
-              <div>
-                <dt className="text-sm text-muted">My part</dt>
-                <dd className="mt-1 text-ink">{p.role}</dd>
+          {p.approach && (
+            <Section title="Approach">
+              {p.approach.map((para) => (
+                <p key={para.slice(0, 32)}>{para}</p>
+              ))}
+            </Section>
+          )}
+
+          {p.challenges && p.challenges.length > 0 && (
+            <Section title="Challenges and solutions">
+              <div className="space-y-8">
+                {p.challenges.map((c) => (
+                  <div key={c.title}>
+                    <h3 className="font-semibold">{c.title}</h3>
+                    <p className="mt-2">{c.body}</p>
+                  </div>
+                ))}
               </div>
-              <div>
-                <dt className="text-sm text-muted">Built with</dt>
-                <dd className="mt-1 text-ink">{p.stack.join(", ")}</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-muted">Website</dt>
-                <dd className="mt-1">
-                  {p.internal && p.url ? (
-                    <Link href={p.url} className="text-link">
-                      Open the Chess site
-                    </Link>
-                  ) : host ? (
-                    <a href={p.url!} target="_blank" rel="noopener noreferrer" className="text-link">
-                      {host}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    <span className="text-ink">Launching soon</span>
-                  )}
-                </dd>
-              </div>
-            </dl>
-          </aside>
+            </Section>
+          )}
+
+          {p.outcome && (
+            <Section title="Outcome">
+              <p>{p.outcome}</p>
+              {(host || (p.internal && p.url)) && <p>{website}</p>}
+            </Section>
+          )}
         </div>
       </article>
 
       <nav aria-label="Next project" className="border-t border-line">
         <Link href={`/work/${next.slug}`} className="group container-page flex items-baseline justify-between gap-6 py-10 md:py-12">
           <span className="text-[0.95rem] text-muted">Next project</span>
-          <span className="font-serif text-[clamp(1.6rem,3vw,2.2rem)] leading-tight text-ink group-hover:underline group-hover:underline-offset-4">
+          <span className="font-serif text-[clamp(1.6rem,3vw,2.2rem)] leading-tight text-ink group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
             {next.name} <span aria-hidden>→</span>
           </span>
         </Link>

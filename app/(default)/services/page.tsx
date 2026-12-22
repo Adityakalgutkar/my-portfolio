@@ -5,7 +5,7 @@ import { FAQS, PROCESS, SERVICES } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Custom websites, WordPress and WooCommerce, Shopify, React and Next.js, redesigns, and ongoing care by Aditya Kalgutkar.",
+    "Frontend development, responsive websites, Figma to website, WordPress, Shopify and website maintenance by Aditya Kalgutkar.",
   alternates: { canonical: "/services" },
 };
 
@@ -14,8 +14,9 @@ export default function ServicesPage() {
     <>
       <PageIntro title="Services">
         <p>
-          New websites, online stores, redesigns and the ongoing care that keeps them running
-          well. You work with one person from the first conversation to launch day and after.
+          From a single landing page to a full website or store, and the care that keeps it
+          running well afterwards. You work with one person from the first conversation to
+          launch day and beyond.
         </p>
       </PageIntro>
 
@@ -35,13 +36,13 @@ export default function ServicesPage() {
 
       <section aria-labelledby="process-title" className="border-t border-line bg-surface">
         <div className="container-page py-16 md:py-24">
-          <SectionHeading id="process-title" title="How a project runs" />
-          <ol className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading id="process-title" title="How I work" />
+          <ol className="border-t border-line-strong">
             {PROCESS.map((step, i) => (
-              <li key={step.title} className="border-t border-line-strong pt-5">
-                <p className="text-sm text-muted">Step {i + 1}</p>
-                <h3 className="mt-1 text-[1.05rem] font-semibold">{step.title}</h3>
-                <p className="mt-2 text-[0.98rem] leading-relaxed">{step.body}</p>
+              <li key={step.title} className="grid gap-2 border-b border-line-strong py-6 md:grid-cols-12 md:gap-10 md:py-8">
+                <p className="font-serif text-[1.6rem] leading-none text-muted md:col-span-1">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="text-[1.1rem] font-semibold md:col-span-4">{step.title}</h3>
+                <p className="max-w-[60ch] leading-relaxed md:col-span-7">{step.body}</p>
               </li>
             ))}
           </ol>

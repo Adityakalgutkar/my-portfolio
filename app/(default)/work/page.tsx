@@ -5,7 +5,7 @@ import { PROJECTS } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Websites, online stores and redesigns by Aditya Kalgutkar.",
+  description: "Case studies of websites, online stores and redesigns by Aditya Kalgutkar.",
   alternates: { canonical: "/work" },
 };
 
@@ -14,8 +14,9 @@ export default function WorkPage() {
     <>
       <PageIntro title="Work">
         <p>
-          A selection of recent projects: event and charity websites, online stores and one
-          experiment of my own. Each page explains what the project is and what I did.
+          Recent projects for events, charities, schools and online stores, plus one
+          experiment of my own. Each case study explains the goal, what I did and how it
+          turned out.
         </p>
       </PageIntro>
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NAV, SITE } from "@/lib/data";
+import LocalTime from "./local-time";
 
 export default function Footer() {
   return (
@@ -7,7 +8,7 @@ export default function Footer() {
       <div className="container-page grid gap-10 py-12 text-[0.95rem] md:grid-cols-12 md:py-14">
         <div className="md:col-span-5">
           <p className="font-semibold text-ink">{SITE.name}</p>
-          <p className="mt-1 text-muted">Freelance web developer, {SITE.location}</p>
+          <p className="mt-1 text-muted">{SITE.role}, {SITE.location}</p>
           <a href={`mailto:${SITE.email}`} className="text-link mt-4 inline-block">
             {SITE.email}
           </a>
@@ -39,9 +40,10 @@ export default function Footer() {
         </ul>
       </div>
       <div className="container-page">
-        <p className="border-t border-line py-6 text-sm text-muted">
-          © {new Date().getFullYear()} {SITE.name}
-        </p>
+        <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-line py-6 text-sm text-muted">
+          <p>© {new Date().getFullYear()} {SITE.name}</p>
+          <LocalTime />
+        </div>
       </div>
     </footer>
   );

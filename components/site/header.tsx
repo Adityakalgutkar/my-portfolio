@@ -30,7 +30,7 @@ export default function Header() {
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-8 text-[0.95rem]">
-            {NAV.map((item) => (
+            {NAV.filter((item) => item.href !== "/contact").map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -43,6 +43,15 @@ export default function Header() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/contact"
+                aria-current={isActive("/contact") ? "page" : undefined}
+                className="inline-flex h-10 items-center rounded-md bg-ink px-4 text-bg transition-colors hover:bg-accent"
+              >
+                Let&apos;s talk
+              </Link>
+            </li>
           </ul>
         </nav>
 
